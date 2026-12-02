@@ -168,13 +168,13 @@ const IOS_YAYINDA = false;
 // ios: "" bırakılan oyunlarda sadece Google Play butonu çıkar
 const P = "https://play.google.com/store/apps/details?id=";
 const DIGER_OYUNLAR = [
-  { isim: "Stock Guys", aciklama: "Market Simulator", icon: "icons/stockguys.webp", android: P + "com.voogamestudio.stockguys", ios: "https://apps.apple.com/app/id6826905571" },
-  { isim: "Toy-Nado", aciklama: "3D Eşleştirme Oyunu", icon: "icons/toynado.webp", android: P + "com.voogamestudio.toynado", ios: "" },
+  { isim: "Stock Guys", aciklama: "Market Simülatörü", en: "Market Simulator", icon: "icons/stockguys.webp", android: P + "com.voogamestudio.stockguys", ios: "https://apps.apple.com/app/id6826905571" },
+  { isim: "Toy-Nado", aciklama: "3D Eşleştirme Oyunu", en: "3D Match Puzzle", icon: "icons/toynado.webp", android: P + "com.voogamestudio.toynado", ios: "" },
   { isim: "Brick Gate", aciklama: "Color Block Puzzle", icon: "icons/brickgate.webp", android: P + "com.voogamestudio.brickgate", ios: "" },
   { isim: "Borsa Tycoon", aciklama: "Idle Empire", icon: "icons/borsa.webp", android: P + "com.voogamestudio.borsa", ios: "" },
-  { isim: "Salgın", aciklama: "Başhekim", icon: "icons/salgin.webp", android: P + "com.voogamestudio.salgin", ios: "" },
+  { isim: "Salgın", aciklama: "Başhekim", en: "Hospital Manager", icon: "icons/salgin.webp", android: P + "com.voogamestudio.salgin", ios: "" },
   { isim: "DropMaster", aciklama: "Global Tycoon", icon: "icons/dropmaster.webp", android: P + "com.dropmaster.tycoon", ios: "" },
-  { isim: "Rengi Yakala", aciklama: "Farklı Olanı Bul", icon: "icons/rengiyakala.webp", android: P + "com.rengiyakala.game", ios: "" }
+  { isim: "Rengi Yakala", aciklama: "Farklı Olanı Bul", en: "Spot the Odd Color", icon: "icons/rengiyakala.webp", android: P + "com.rengiyakala.game", ios: "" }
 ];
 
 const STUDYO = "Voo Game Studio";
@@ -262,7 +262,7 @@ const STUDYO = "Voo Game Studio";
     const info = document.createElement("div");
     info.className = "g-info";
     const s = document.createElement("strong"); s.textContent = g.isim;
-    const d = document.createElement("span"); d.textContent = g.aciklama;
+    const d = document.createElement("span"); d.textContent = (L === "en" && g.en) || g.aciklama;
     info.append(s, d);
     const links = document.createElement("div");
     links.className = "g-links";

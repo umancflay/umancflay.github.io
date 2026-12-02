@@ -214,7 +214,8 @@ const STUDYO = "Voo Game Studio";
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
-  const TR = /^tr/i.test(navigator.language || "");
+  const Q = new URLSearchParams(location.search).get("lang");
+  const TR = Q ? Q === "tr" : /^tr/i.test(navigator.language || "");
   const L = TR ? "tr" : "en";
   if (TR) { document.documentElement.lang = "tr"; document.documentElement.style.setProperty("--mine", '"Senin cihazın"'); }
   const T = {

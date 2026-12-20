@@ -253,6 +253,22 @@ const STUDYO = "Voo Game Studio";
   if (/android/i.test(ua) || !IOS_YAYINDA) { if (/android/i.test(ua)) $("android").classList.add("mine"); $("android").parentNode.prepend($("android")); }
   else if (/iphone|ipad|ipod|macintosh/i.test(ua) && "ontouchend" in document) { $("ios").classList.add("mine"); }
 
+  // Telefonla gelen hiç dokunmadan mağazaya gider (Android → Google Play; iPhone → App Store, yayına çıkınca).
+  // Bir ziyarette bir kez: geri tuşuyla dönen sayfayı görür. Önce sayaç sayar, en geç 1,2 sn sonra yola çıkar.
+  (function () {
+    const shop = /android/i.test(ua) ? "android" : IOS_YAYINDA && /iphone|ipad|ipod/i.test(ua) ? "ios" : "";
+    if (!shop) return;
+    try { if (sessionStorage.getItem("gitti")) return; sessionStorage.setItem("gitti", "1"); } catch (e) { return; }
+    const t0 = Date.now();
+    const timer = setInterval(() => {
+      const ready = window.goatcounter && window.goatcounter.count;
+      if (!ready && Date.now() - t0 < 1200) return;
+      clearInterval(timer);
+      track("oto-packshop-" + shop + (REF ? "-" + REF : ""), "PackShop → otomatik mağaza");
+      setTimeout(() => { location.href = $(shop).href; }, 150);
+    }, 50);
+  })();
+
   const list = $("list");
   DIGER_OYUNLAR.forEach((g) => {
     const row = document.createElement("div");

@@ -120,6 +120,12 @@ h1 {
   padding: 12px; border-radius: 16px;
   background: var(--surface); border: 1px solid var(--line);
 }
+.game.oneri { border: 2px solid var(--accent); padding: 16px 12px 14px; position: relative; margin-top: 8px; }
+.game.oneri::before {
+  content: attr(data-oneri); position: absolute; top: -12px; left: 14px;
+  font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 99px;
+  background: var(--accent); color: var(--accent-ink);
+}
 .g-icon {
   width: 56px; height: 56px; border-radius: 14px; flex: none;
   display: grid; place-items: center; overflow: hidden;
@@ -166,10 +172,9 @@ const IOS_YAYINDA = false;
 // ios: "" bırakılan oyunlarda sadece Google Play butonu çıkar
 const P = "https://play.google.com/store/apps/details?id=";
 const DIGER_OYUNLAR = [
+  { isim: "tintura", aciklama: "Renk Karıştırma Oyunu", en: "Color Mixing Game", icon: "tintura.webp", android: P + "com.voogamestudio.tintura", ios: "https://apps.apple.com/app/id6846628400", oneri: true },
   { isim: "Haul Guys", aciklama: "Co-op Taşınma Oyunu", en: "Co-op Moving Game", icon: "../../haulguys/get/icons/haulguys.webp", android: P + "com.haulguys.game", ios: "" },
   { isim: "Stock Guys", aciklama: "Market Simülatörü", en: "Market Simulator", icon: "../../haulguys/get/icons/stockguys.webp", android: P + "com.voogamestudio.stockguys", ios: "https://apps.apple.com/app/id6826905571" },
-  { isim: "Toy-Nado", aciklama: "3D Eşleştirme Oyunu", en: "3D Match Puzzle", icon: "../../haulguys/get/icons/toynado.webp", android: P + "com.voogamestudio.toynado", ios: "" },
-  { isim: "Brick Gate", aciklama: "Color Block Puzzle", icon: "../../haulguys/get/icons/brickgate.webp", android: P + "com.voogamestudio.brickgate", ios: "" },
   { isim: "Borsa Tycoon", aciklama: "Idle Empire", icon: "../../haulguys/get/icons/borsa.webp", android: P + "com.voogamestudio.borsa", ios: "" },
   { isim: "Salgın", aciklama: "Başhekim", en: "Hospital Manager", icon: "../../haulguys/get/icons/salgin.webp", android: P + "com.voogamestudio.salgin", ios: "" },
   { isim: "DropMaster", aciklama: "Global Tycoon", icon: "../../haulguys/get/icons/dropmaster.webp", android: P + "com.dropmaster.tycoon", ios: "" },
@@ -218,8 +223,8 @@ const STUDYO = "Voo Game Studio";
   const L = TR ? "tr" : "en";
   if (TR) { document.documentElement.lang = "tr"; document.documentElement.style.setProperty("--mine", '"Senin cihazın"'); }
   const T = {
-    en: { iosS: "Download on the", iosB: "App Store", iosSoon: "iPhone · Coming soon", andS: "Get it on", andB: "Google Play", copy: "Copy link", copied: "Link copied", more: "More games from us" },
-    tr: { iosS: "App Store'dan", iosB: "iPhone için indir", iosSoon: "iPhone · Çok yakında", andS: "Google Play'den", andB: "Android için indir", copy: "Linki kopyala", copied: "Link kopyalandı", more: "Diğer oyunlarımız" }
+    en: { iosS: "Download on the", iosB: "App Store", iosSoon: "iPhone · Coming soon", andS: "Get it on", andB: "Google Play", copy: "Copy link", copied: "Link copied", more: "More games from us", pick: "🔥 Popular right now" },
+    tr: { iosS: "App Store'dan", iosB: "iPhone için indir", iosSoon: "iPhone · Çok yakında", andS: "Google Play'den", andB: "Android için indir", copy: "Linki kopyala", copied: "Link kopyalandı", more: "Diğer oyunlarımız", pick: "🔥 Bu ara çok oynanıyor" }
   }[L];
   document.querySelectorAll("[data-t]").forEach((e) => (e.textContent = T[e.dataset.t]));
   const APPLE = $("ios").querySelector("svg").outerHTML;
@@ -272,7 +277,8 @@ const STUDYO = "Voo Game Studio";
   const list = $("list");
   DIGER_OYUNLAR.forEach((g) => {
     const row = document.createElement("div");
-    row.className = "game";
+    row.className = g.oneri ? "game oneri" : "game";
+    if (g.oneri) row.dataset.oneri = T.pick;
     const ic = document.createElement("div");
     ic.className = "g-icon";
     setIcon(ic, g.icon, g.isim, g.renk);

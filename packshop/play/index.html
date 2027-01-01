@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PackShop: Cozy Packing</title>
+<meta name="description" content="Squish, wrap, tape and ship. A cozy ASMR packing game, free on iPhone, iPad and Android.">
+<meta property="og:title" content="PackShop: Cozy Packing">
+<meta property="og:description" content="Squish, wrap, tape and ship. A cozy ASMR packing game, free on iPhone, iPad and Android.">
+<meta property="og:image" content="https://umancflay.github.io/packshop/get/og.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://umancflay.github.io/packshop/play/">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F8EFE1">
+<link rel="icon" href="../get/icon.webp" type="image/webp">
+<!-- Ad landing page (US, English). Phones go on to their own store by themselves; the big button stays as the way
+     there when Instagram's browser holds the jump back. ?ref=name is counted per ad, letters/digits/-/_ only. -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:#F8EFE1;color:#4A3426;font:16px/1.45 ui-rounded,"SF Pro Rounded","Segoe UI",Roboto,system-ui,sans-serif;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;
+  padding:20px max(18px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;gap:12px;text-align:left}
+.top img{width:60px;height:60px;border-radius:14px}
+h1{margin:0;font-size:25px;line-height:1.1;font-weight:800}
+.top p{margin:3px 0 0;font-size:14px;color:#6F5846}
+video{display:block;width:auto;max-width:100%;height:min(54svh,460px);aspect-ratio:4/5;border-radius:24px;background:#EBD9BF;object-fit:cover}
+.go{display:flex;align-items:center;justify-content:center;width:100%;max-width:370px;min-height:60px;border-radius:20px;background:#4F6B43;color:#fff;
+  font-size:20px;font-weight:800;text-decoration:none}
+.go+.go{margin-top:-4px}
+.go:active{transform:scale(.98)}
+.go:focus-visible{outline:3px solid #4A3426;outline-offset:3px}
+[hidden]{display:none}
+small{font-size:13px;color:#6F5846}
+small a{color:inherit}
+</style>
+</head>
+<body>
+<div class="top"><img src="../get/icon.webp" alt="" width="60" height="60"><div><h1>PackShop: Cozy Packing</h1><p>Squish. Wrap. Tape. Ship.</p></div></div>
+<video src="loop.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-label="Gameplay: squishing a pudding toy, wrapping a mug, filling and taping a box"></video>
+<a class="go" id="ios" href="https://apps.apple.com/us/app/packshop-cozy-packing/id6840257983">Get it free on the App Store</a>
+<a class="go" id="android" href="https://play.google.com/store/apps/details?id=com.voogamestudio.packshop">Get it free on Google Play</a>
+<small>Free to play, with ads and in-app purchases · <a href="../privacy.html">Privacy</a></small>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)}, ua=navigator.userAgent||"";
+  var ref=(new URLSearchParams(location.search).get("ref")||"ad").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,24)||"ad";
+  var shop=/android/i.test(ua)?"android":(/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&navigator.maxTouchPoints>1))?"ios":"";
+  $("android").href+="&referrer="+encodeURIComponent("utm_source="+ref+"&utm_medium=paid");
+  if(shop)$(shop==="ios"?"android":"ios").hidden=true;
+  function track(n){try{window.goatcounter.count({path:n,title:n,event:true})}catch(e){}}
+  ["ios","android"].forEach(function(s){$(s).addEventListener("click",function(){track("tik-packshop-"+s+"-"+ref)})});
+  if(!shop)return;
+  try{if(sessionStorage.getItem("gitti"))return;sessionStorage.setItem("gitti","1")}catch(e){return}
+  var t0=Date.now(),timer=setInterval(function(){
+    if(!(window.goatcounter&&window.goatcounter.count)&&Date.now()-t0<1200)return;
+    clearInterval(timer);track("oto-packshop-"+shop+"-"+ref);
+    setTimeout(function(){location.href=$(shop).href},150);
+  },50);
+})();
+</script>
+<script data-goatcounter="https://voogame.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

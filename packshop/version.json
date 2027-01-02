@@ -1,4 +1,4 @@
 {
-  "ios": { "latest": "1.0.12", "least": "" },
-  "android": { "latest": "1.0.12", "least": "" }
+  "ios": { "latest": "1.0.14", "least": "" },
+  "android": { "latest": "1.0.14", "least": "" }
 }
